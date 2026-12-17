@@ -1,0 +1,73 @@
+spring:
+  application:
+    name: form-exposition
+
+  flyway:
+    enabled: true
+    # oracle -> db/migration/oracle (jar form-infra-jpa), h2 -> db/migration/h2 (test-jar form-infra-jpa)
+    locations: classpath:db/migration/{vendor}
+    # Historique propre a l'application, distinct d'un eventuel flyway_schema_history existant
+    table: FLYWAY_SCHEMA_HISTORY_FORM
+    baseline-on-migrate: true
+    baseline-version: 0
+
+  jpa:
+    open-in-view: false
+    mapping-resources: META-INF/orm.xml
+    hibernate:
+      ddl-auto: none
+
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  # Documentation active par defaut ; SWAGGER_ENABLED=false pour la masquer en production
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:true}
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:true}
+    path: /swagger-ui.html
+    operations-sorter: method
+  # Seules les routes metier sont documentees (pas /actuator)
+  paths-to-match: /api/**
+  default-produces-media-type: application/json
+
+form:
+  api:
+    titre: Form Inetum API
+    version: 1.0.0
+    contact: Equipe formInetum
+
+# Migrations Flyway de la seconde base (SecondaryFlywayConfig)
+flyway:
+  secondary:
+    enabled: true
+    locations: classpath:db/migration-secondary/{vendor}
+    table: FLYWAY_SCHEMA_HISTORY_FORM
+    baseline-on-migrate: true
+    baseline-version: 0
+
+datasource:
+  # Datasource principale : Oracle (remplace spring.datasource.*) - JPA orm.xml, Flyway
+  technical:
+    url: ${ORACLE_URL}
+    username: ${ORACLE_USERNAME}
+    password: ${ORACLE_PASSWORD}
+    driver-class-name: oracle.jdbc.OracleDriver
+  # Seconde datasource Oracle - JPA orm-secondary.xml
+  secondary:
+    url: ${ORACLE_SECONDARY_URL}
+    username: ${ORACLE_SECONDARY_USERNAME}
+    password: ${ORACLE_SECONDARY_PASSWORD}
+    driver-class-name: oracle.jdbc.OracleDriver

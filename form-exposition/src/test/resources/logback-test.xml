@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <include resource="org/springframework/boot/logging/logback/base.xml"/>
+
+    <!-- Les tests d'erreur 500 produisent volontairement une stack trace : on la masque dans la sortie Maven -->
+    <logger name="fr.inetum.form.exposition.error.GlobalExceptionHandler" level="OFF"/>
+</configuration>

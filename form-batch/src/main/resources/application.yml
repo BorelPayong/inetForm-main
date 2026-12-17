@@ -1,0 +1,59 @@
+spring:
+  application:
+    name: form-batch
+  main:
+    web-application-type: none
+
+  flyway:
+    enabled: true
+    # oracle -> db/migration/oracle (jar form-infra-jpa), h2 -> db/migration/h2 (test-jar form-infra-jpa)
+    locations: classpath:db/migration/{vendor}
+    # Historique propre a l'application, distinct d'un eventuel flyway_schema_history existant
+    table: FLYWAY_SCHEMA_HISTORY_FORM
+    baseline-on-migrate: true
+    baseline-version: 0
+
+  jpa:
+    open-in-view: false
+    mapping-resources: META-INF/orm.xml
+    hibernate:
+      ddl-auto: none
+
+  batch:
+    job:
+      # Nom du job a lancer, a renseigner (ou --spring.batch.job.name=... au lancement)
+      name: ${BATCH_JOB_NAME:}
+    jdbc:
+      # Les tables BATCH_* doivent exister sur la base Oracle
+      initialize-schema: never
+
+datasource:
+  # Datasource principale : Oracle (remplace spring.datasource.*) - JPA orm.xml, Flyway, tables BATCH_*
+  technical:
+    url: ${ORACLE_URL}
+    username: ${ORACLE_USERNAME}
+    password: ${ORACLE_PASSWORD}
+    driver-class-name: oracle.jdbc.OracleDriver
+  # Seconde datasource Oracle - JPA orm-secondary.xml
+  secondary:
+    url: ${ORACLE_SECONDARY_URL}
+    username: ${ORACLE_SECONDARY_USERNAME}
+    password: ${ORACLE_SECONDARY_PASSWORD}
+    driver-class-name: oracle.jdbc.OracleDriver
+
+# Migrations Flyway de la seconde base (SecondaryFlywayConfig)
+flyway:
+  secondary:
+    enabled: true
+    locations: classpath:db/migration-secondary/{vendor}
+    table: FLYWAY_SCHEMA_HISTORY_FORM
+    baseline-on-migrate: true
+    baseline-version: 0
+
+# Proprietes Hibernate de la seconde base (equivalent de spring.jpa.properties pour la principale)
+jpa:
+  secondary:
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 1000

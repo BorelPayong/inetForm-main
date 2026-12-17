@@ -1,0 +1,12 @@
+# Profil "test" : uniquement ce qui differe de src/main/resources/application.yml
+datasource:
+  technical:
+    url: jdbc:h2:mem:exposition;MODE=Oracle;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  secondary:
+    url: jdbc:h2:mem:exposition-secondary;MODE=Oracle;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver

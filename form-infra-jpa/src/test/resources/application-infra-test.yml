@@ -1,0 +1,32 @@
+# Profil des tests du module form-infra-jpa (nom distinct de application-test.yml : ce fichier
+# est aussi publie dans le test-jar utilise par les modules batch et exposition)
+datasource:
+  technical:
+    url: jdbc:h2:mem:infra;MODE=Oracle;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  secondary:
+    url: jdbc:h2:mem:infra-secondary;MODE=Oracle;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+spring:
+  flyway:
+    locations: classpath:db/migration/{vendor}
+    table: FLYWAY_SCHEMA_HISTORY_FORM
+    baseline-on-migrate: true
+    baseline-version: 0
+  jpa:
+    open-in-view: false
+    mapping-resources: META-INF/orm.xml
+    hibernate:
+      ddl-auto: none
+
+flyway:
+  secondary:
+    # db/test-secondary : script propre aux tests de ce module, pour verifier la migration de la seconde base
+    locations: classpath:db/migration-secondary/{vendor},classpath:db/test-secondary
+    baseline-on-migrate: true
+    baseline-version: 0

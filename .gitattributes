@@ -1,0 +1,5 @@
+# Fins de ligne normalisees : les scripts Windows doivent rester en CRLF
+* text=auto
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sh  text eol=lf

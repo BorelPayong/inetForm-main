@@ -1,0 +1,19 @@
+# Profil "local" : batch sur les memes bases H2 (mode Oracle) que l'API locale, stockees dans target/h2
+# a la racine du projet. Les donnees sont conservees d'un lancement a l'autre et remises a zero par un build.
+datasource:
+  technical:
+    url: jdbc:h2:file:../target/h2/form-technical;MODE=Oracle;AUTO_SERVER=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  secondary:
+    url: jdbc:h2:file:../target/h2/form-secondary;MODE=Oracle;AUTO_SERVER=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+spring:
+  batch:
+    jdbc:
+      # Cree les tables BATCH_* dans la base H2 locale si elles n'existent pas
+      initialize-schema: always

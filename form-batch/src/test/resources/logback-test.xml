@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <include resource="org/springframework/boot/logging/logback/base.xml"/>
+
+    <!--
+        Les tests d'echec de job produisent volontairement des erreurs.
+        On les masque pour ne pas laisser croire a un test en echec dans la sortie Maven.
+    -->
+    <logger name="org.springframework.batch.core.step.AbstractStep" level="OFF"/>
+    <logger name="fr.inetum.form.batch.common.JobReportListener" level="OFF"/>
+</configuration>

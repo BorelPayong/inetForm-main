@@ -1,0 +1,11 @@
+target/
+.idea/
+*.iml
+*.log
+
+# Fichiers generes par Eclipse / l extension Java de VS Code
+.project
+.classpath
+.settings/
+.factorypath
+.vscode/

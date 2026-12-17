@@ -1,0 +1,20 @@
+# Profil "test" : uniquement ce qui differe de src/main/resources/application.yml
+datasource:
+  technical:
+    url: jdbc:h2:mem:batch;MODE=Oracle;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  secondary:
+    url: jdbc:h2:mem:batch-secondary;MODE=Oracle;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+spring:
+  batch:
+    job:
+      # Les jobs sont lances explicitement par les tests
+      enabled: false
+    jdbc:
+      initialize-schema: always

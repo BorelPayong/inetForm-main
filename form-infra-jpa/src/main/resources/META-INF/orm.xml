@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Mapping JPA des objets du domaine (form-domain), qui restent exempts de toute annotation.
+    Le schema est gere par Flyway (db/migration/{vendor}).
+-->
+<entity-mappings xmlns="https://jakarta.ee/xml/ns/persistence/orm"
+                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                 xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence/orm https://jakarta.ee/xml/ns/persistence/orm/orm_3_2.xsd"
+                 version="3.2">
+
+    <persistence-unit-metadata>
+        <persistence-unit-defaults>
+            <access>FIELD</access>
+        </persistence-unit-defaults>
+    </persistence-unit-metadata>
+
+    <package>fr.inetum.form.domain.model</package>
+
+    <entity class="Utilisateur" name="Utilisateur">
+        <table name="UTILISATEUR"/>
+        <!-- allocation-size = INCREMENT BY de la sequence : Hibernate reserve 50 identifiants par appel -->
+        <sequence-generator name="SEQ_UTILISATEUR" sequence-name="SEQ_UTILISATEUR" allocation-size="50"/>
+        <attributes>
+            <id name="id">
+                <column name="ID"/>
+                <generated-value strategy="SEQUENCE" generator="SEQ_UTILISATEUR"/>
+            </id>
+            <basic name="email" optional="false">
+                <column name="EMAIL" length="254" nullable="false"/>
+            </basic>
+            <basic name="nom" optional="false">
+                <column name="NOM" length="100" nullable="false"/>
+            </basic>
+            <basic name="prenom" optional="false">
+                <column name="PRENOM" length="100" nullable="false"/>
+            </basic>
+            <basic name="dateNaissance" optional="true">
+                <column name="DATE_NAISSANCE" nullable="true"/>
+            </basic>
+        </attributes>
+    </entity>
+</entity-mappings>

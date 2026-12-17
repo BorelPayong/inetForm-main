@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Mapping JPA de la seconde base Oracle (datasource.secondary), charge par l'EntityManagerFactory "secondary".
+    Une meme classe du domaine ne doit pas etre mappee a la fois ici et dans orm.xml.
+-->
+<entity-mappings xmlns="https://jakarta.ee/xml/ns/persistence/orm"
+                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                 xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence/orm https://jakarta.ee/xml/ns/persistence/orm/orm_3_2.xsd"
+                 version="3.2">
+
+    <persistence-unit-metadata>
+        <persistence-unit-defaults>
+            <access>FIELD</access>
+        </persistence-unit-defaults>
+    </persistence-unit-metadata>
+
+    <package>fr.inetum.form.domain.model</package>
+
+    <!--
+    <entity class="MonAutreObjet" name="MonAutreObjet">
+        <table name="MA_TABLE_SECONDAIRE"/>
+        <attributes>
+            <id name="identifiant">
+                <column name="ID" nullable="false"/>
+            </id>
+        </attributes>
+    </entity>
+    -->
+</entity-mappings>
